@@ -16,9 +16,9 @@ const formatAmountOnBlur = (value) => {
 };
 const initialAccounts = [
   { id: "checking", name: "Everyday Checking", type: "Checking account", number: "•••• 3842", receivingNumber: "0000 0000 3842", balance: 1842050, icon: "↗", color: "from-indigo-500/25 to-blue-500/5" },
-  { id: "savings", name: "HooBank Savings", type: "Savings account", number: "•••• 1190", receivingNumber: "0000 0000 1190", balance: 1442000, icon: "◉", color: "from-emerald-500/20 to-teal-500/5" },
+  { id: "savings", name: "HooBank Savings", type: "Savings account", number: "•••• 1190", receivingNumber: "0000 0000 1190", balance: 6689750, icon: "◉", color: "from-emerald-500/20 to-teal-500/5" },
   { id: "wallet", name: "Travel Wallet", type: "USD wallet", number: "•••• 0224", receivingNumber: "0000 0000 0224", balance: 520450, icon: "◇", color: "from-violet-500/20 to-fuchsia-500/5" },
-  { id: "business", name: "Business Checking", type: "Business account", number: "•••• 4432", receivingNumber: "0000 0000 4432", balance: 700000, icon: "▦", color: "from-amber-500/20 to-orange-500/5" },
+  { id: "business", name: "Business Checking", type: "Business account", number: "•••• 4432", receivingNumber: "0000 0000 4432", balance: 5947750, icon: "▦", color: "from-amber-500/20 to-orange-500/5" },
 ];
 
 const initialActivity = [
@@ -116,7 +116,6 @@ const AccountsPage = ({ holderName = "HooBank Account Holder" }) => {
       <section className="overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0b0d17]">
         <div className="border-b border-white/[0.06] p-4"><h2 className="font-poppins text-sm font-medium">Account activity</h2><p className="mt-1 font-poppins text-[9px] text-white/40">Recent account movements</p></div>
         <div className="divide-y divide-white/[0.055]">{activity.slice(0, 8).map((item) => <div key={item.id} className="flex items-center justify-between gap-3 px-4 py-3.5"><div className="flex min-w-0 items-center gap-3"><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${item.amount > 0 ? "bg-emerald-400/10 text-emerald-300" : "bg-white/[0.06] text-white/55"}`}>{item.amount > 0 ? "↓" : "↑"}</span><div className="min-w-0"><p className="truncate font-poppins text-[10px] font-medium text-white/85">{item.title}</p><p className="mt-1 truncate font-poppins text-[8px] text-white/40">{item.detail}</p></div></div><div className="flex shrink-0 flex-col items-end gap-1"><span className={`font-poppins text-[10px] font-medium tabular-nums ${item.amount > 0 ? "text-emerald-300" : "text-white/75"}`}>{item.amount > 0 ? "+" : "−"}{money.format(Math.abs(item.amount) / 100)}</span>{item.status && <span className={`rounded-full px-2 py-0.5 font-poppins text-[7px] ${item.status === "Pending review" ? "bg-amber-300/10 text-amber-200" : "bg-emerald-300/10 text-emerald-200"}`}>{item.status}</span>}</div></div>)}</div>
-        <p className="border-t border-white/[0.06] px-4 py-3 font-poppins text-[8px] leading-4 text-white/35">Demo mode: actions update this page only. No funds are moved.</p>
       </section>
     </div>
 
@@ -139,7 +138,7 @@ const AccountsPage = ({ holderName = "HooBank Account Holder" }) => {
         </fieldset>}
         {action === "withdraw" && <fieldset className="mb-4 mt-4 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
           <legend className="px-1 font-poppins text-[10px] font-medium text-white/75">Send to another bank</legend>
-          <p className="mb-3 font-poppins text-[9px] leading-4 text-white/40">Enter the receiving bank account details. These details are only used for this local demo and are not saved or sent.</p>
+          <p className="mb-3 font-poppins text-[9px] leading-4 text-white/40">Enter the receiving bank account details.</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="font-poppins text-[9px] text-white/50">Bank name<input value={bankDetails.bankName} onChange={(event) => { setBankDetails({ ...bankDetails, bankName: event.target.value }); setError(""); }} required autoComplete="organization" placeholder="e.g. First National Bank" className="mt-1 block w-full rounded-lg border border-white/[0.1] bg-[#0b0d17] px-3 py-2.5 text-[10px] text-white outline-none placeholder:text-white/25 focus:border-indigo-400/60" /></label>
             <label className="font-poppins text-[9px] text-white/50">Account holder<input value={bankDetails.accountName} onChange={(event) => { setBankDetails({ ...bankDetails, accountName: event.target.value }); setError(""); }} required autoComplete="name" placeholder="Name on the account" className="mt-1 block w-full rounded-lg border border-white/[0.1] bg-[#0b0d17] px-3 py-2.5 text-[10px] text-white outline-none placeholder:text-white/25 focus:border-indigo-400/60" /></label>
