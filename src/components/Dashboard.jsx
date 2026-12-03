@@ -5,11 +5,7 @@ import AccountsPage from "./AccountsPage";
 import MarketWatch from "./MarketWatch";
 
 const transactionRows = [
-  { merchant: "PlayStation", initials: "P", color: "text-white", card: "•••• 0224", date: "31 Mar, 3:20 PM", amount: "$19.99", mark: "◉" },
-  { merchant: "Netflix", initials: "N", color: "text-red-500", card: "•••• 0224", date: "29 Mar, 5:11 PM", amount: "$30.00", mark: "N" },
-  { merchant: "Airbnb", initials: "A", color: "text-rose-400", card: "•••• 4432", date: "29 Mar, 1:11 PM", amount: "$300.00", mark: "A" },
-  { merchant: "Tommy C.", initials: "TC", color: "text-amber-200", card: "•••• 0224", date: "27 Mar, 2:31 AM", amount: "+$327.00", mark: "TC", incoming: true },
-  { merchant: "Apple", initials: "●", color: "text-white", card: "•••• 4432", date: "27 Mar, 11:04 PM", amount: "$10.00", mark: "●" },
+  { merchant: "Account deposit", initials: "B", color: "text-emerald-300", card: "Business Checking", date: "Last week", amount: "+$150,000.00", mark: "↓", incoming: true },
 ];
 
 const Card = ({ children, className = "" }) => (
@@ -30,8 +26,8 @@ const downloadCsv = (filename, headers, rows) => {
 };
 
 const sectionContent = {
-  Transactions: { eyebrow: "ACTIVITY", title: "Transactions", description: "Review and search the latest activity across your accounts.", action: "Download CSV", stats: [["Total spent", "$5,275.10", "This month"], ["Money in", "$8,420.00", "This month"], ["Transactions", "44", "Across 4 accounts"]], rows: [["PlayStation", "•••• 0224", "Mar 31 · 3:20 PM", "−$19.99", "Completed"], ["Netflix", "•••• 0224", "Mar 29 · 5:11 PM", "−$30.00", "Completed"], ["Airbnb", "•••• 4432", "Mar 29 · 1:11 PM", "−$300.00", "Completed"], ["Tommy C.", "•••• 0224", "Mar 27 · 2:31 AM", "+$327.00", "Received"], ["Apple", "•••• 4432", "Mar 27 · 11:04 PM", "−$10.00", "Completed"]], columns: ["Merchant", "Account", "Date", "Amount", "Status"] },
-  Reports: { eyebrow: "YOUR FINANCIAL PICTURE", title: "Reports", description: "Understand your cash flow and spending trends over time.", action: "Export report", stats: [["Income", "$8,420.00", "+8.4% vs last month"], ["Expenses", "$5,275.10", "−2.1% vs last month"], ["Net cash flow", "$3,144.90", "Positive this month"]], rows: [["Housing", "$1,850.00", "35%", "On track"], ["Food & dining", "$1,124.50", "21%", "On track"], ["Transport", "$680.20", "13%", "On track"], ["Shopping", "$920.40", "17%", "Review"], ["Subscriptions", "$180.00", "3%", "On track"]], columns: ["Category", "Spent", "Share", "Budget status"] },
+  Transactions: { eyebrow: "ACTIVITY", title: "Transactions", description: "Review and search the latest activity across your accounts.", action: "Download CSV", stats: [["Total spent", "$0.00", "This month"], ["Money in", "$150,000.00", "Last week"], ["Transactions", "1", "Across 1 account"]], rows: [["Account deposit", "Business Checking", "Last week", "+$150,000.00", "Received"]], columns: ["Merchant", "Account", "Date", "Amount", "Status"] },
+  Reports: { eyebrow: "YOUR FINANCIAL PICTURE", title: "Reports", description: "Understand your cash flow and spending trends over time.", action: "Export report", stats: [["Income", "$150,000.00", "Last week"], ["Expenses", "$0.00", "This month"], ["Net cash flow", "$150,000.00", "Positive"]], rows: [], columns: ["Category", "Spent", "Share", "Budget status"] },
 };
 
 const SectionPage = ({ name }) => {
@@ -76,7 +72,7 @@ const DashboardView = () => {
   const active = navItems.find(([label]) => label !== "Dashboard" && window.location.pathname.toLowerCase().includes(`/${label.toLowerCase()}`))?.[0] || "Dashboard";
   const [period, setPeriod] = useState("This Month");
   const [periodOpen, setPeriodOpen] = useState(false);
-  const [theme, setTheme] = useState(() => window.localStorage.getItem("hoobank-theme") || "dark");
+  const [theme, setTheme] = useState(() => window.localStorage.getItem("aster-theme") || window.localStorage.getItem("hoobank-theme") || "dark");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [transactionFilterOpen, setTransactionFilterOpen] = useState(false);
@@ -89,11 +85,11 @@ const DashboardView = () => {
     <main data-theme={theme} className="dashboard-shell min-h-screen bg-[#070811] text-white lg:h-screen lg:min-h-0 lg:overflow-hidden">
       <div className="grid min-h-screen grid-cols-1 lg:h-full lg:min-h-0 lg:grid-cols-[198px_minmax(0,1fr)] xl:grid-cols-[210px_minmax(0,1fr)]">
         <DashboardSidebar active={active} user={user} initials={initials} today={today} theme={theme}
-          onToggleTheme={() => { const nextTheme = theme === "dark" ? "light" : "dark"; setTheme(nextTheme); window.localStorage.setItem("hoobank-theme", nextTheme); }}
+          onToggleTheme={() => { const nextTheme = theme === "dark" ? "light" : "dark"; setTheme(nextTheme); window.localStorage.setItem("aster-theme", nextTheme); }}
           onOpenSettings={() => setSettingsOpen(true)} mobileOpen={mobileNavOpen} onToggleMobile={() => setMobileNavOpen(!mobileNavOpen)} />
 
         <section className="relative min-w-0 bg-[#0b0d16] px-3 py-3 sm:px-4 sm:py-4 lg:h-screen lg:overflow-y-auto lg:px-4 lg:py-4">
-          {active === "Accounts" ? <AccountsPage holderName={user?.fullName || [user?.firstName, user?.lastName].filter(Boolean).join(" ") || "HooBank Account Holder"} /> : active === "Dashboard" ? <><div className="relative z-[2] mb-3 flex flex-wrap items-center justify-between gap-2">
+          {active === "Accounts" ? <AccountsPage holderName={user?.fullName || [user?.firstName, user?.lastName].filter(Boolean).join(" ") || "Aster Account Holder"} /> : active === "Dashboard" ? <><div className="relative z-[2] mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="relative">
               <button type="button" onClick={() => setPeriodOpen(!periodOpen)} aria-expanded={periodOpen} className="flex items-center gap-2 rounded-lg bg-[#181b27] px-3 py-2 font-poppins text-[10px] text-white/85 hover:bg-[#202431]">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{period}<span className="text-white/40">⌄</span>
@@ -119,7 +115,7 @@ const DashboardView = () => {
             <Card className="min-h-[210px] p-4 sm:col-span-1 xl:col-span-4 lg:col-span-4 lg:min-h-0 lg:h-[min(36vh,236px)]">
               <div className="flex items-start justify-between"><h2 className="font-poppins text-sm font-medium text-white/90">Balance Overview</h2><a href="/dashboard/accounts" aria-label="Open accounts" title="Open accounts" className="grid h-6 w-6 place-items-center rounded-md border border-white/10 text-white/60 hover:text-white">↗</a></div>
               <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1"><span className="font-poppins text-[15px] font-semibold tabular-nums">$155,045</span><span className="font-poppins text-[9px] text-emerald-400">↑ 12%</span><span className="font-poppins text-[9px] text-white/45">From last month</span></div>
-              <div className="mt-2 flex gap-1.5"><span className="rounded-full bg-white/[0.07] px-2 py-1 font-poppins text-[8px] text-white/65">⇄ &nbsp;44 transactions</span><span className="rounded-full bg-white/[0.07] px-2 py-1 font-poppins text-[8px] text-white/65">◇ &nbsp;12 categories</span></div>
+              <div className="mt-2 flex gap-1.5"><span className="rounded-full bg-white/[0.07] px-2 py-1 font-poppins text-[8px] text-white/65">⇄ &nbsp;1 transaction</span><span className="rounded-full bg-white/[0.07] px-2 py-1 font-poppins text-[8px] text-white/65">◇ &nbsp;12 categories</span></div>
               <div className="mt-3 h-[76px] border-b border-white/[0.06]">
                 <svg viewBox="0 0 360 80" preserveAspectRatio="none" className="h-full w-full">
                   <defs><linearGradient id="balanceFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#365cff" stopOpacity=".36"/><stop offset="1" stopColor="#365cff" stopOpacity="0"/></linearGradient></defs>
@@ -132,7 +128,7 @@ const DashboardView = () => {
 
             <Card className="min-h-[210px] p-4 sm:col-span-1 xl:col-span-4 lg:col-span-4 lg:min-h-0 lg:h-[min(36vh,236px)]">
               <div className="flex items-start justify-between"><h2 className="font-poppins text-sm font-medium text-white/90">Earnings</h2><a href="/dashboard/reports" aria-label="Open reports" title="Open reports" className="grid h-6 w-6 place-items-center rounded-md border border-white/10 text-white/60 hover:text-white">↗</a></div>
-              <div className="mt-3 flex items-center gap-2"><span className="font-poppins text-[15px] font-semibold tabular-nums">$155,045</span><span className="font-poppins text-[9px] text-emerald-400">↑ 7%</span><span className="font-poppins text-[9px] text-white/45">From last month</span></div>
+              <div className="mt-3 flex items-center gap-2"><span className="font-poppins text-[15px] font-semibold tabular-nums">$150,000</span><span className="font-poppins text-[9px] text-white/45">One deposit</span></div>
               <div className="relative mx-auto mt-2 h-[105px] max-w-[220px] overflow-hidden">
                 <svg viewBox="0 0 220 125" className="h-[125px] w-full" aria-label="58 percent of monthly goal">
                   <path d="M18 112 A92 92 0 0 1 202 112" fill="none" stroke="#343847" strokeWidth="18" strokeLinecap="round" />
@@ -154,15 +150,15 @@ const DashboardView = () => {
 
             <Card className="min-h-[230px] p-4 sm:col-span-2 xl:col-span-4 lg:col-span-4 lg:min-h-0 lg:h-[min(36vh,236px)]">
               <div className="flex items-start justify-between"><h2 className="font-poppins text-sm font-medium text-white/90">Spending</h2><a href="/dashboard/reports" aria-label="Open spending report" title="Open spending report" className="grid h-6 w-6 place-items-center rounded-md border border-white/10 text-white/60 hover:text-white">↗</a></div>
-              <div className="mt-3 flex items-center gap-2"><span className="font-poppins text-[14px] font-semibold tabular-nums">$5,275.10</span><span className="font-poppins text-[9px] text-rose-400">↓ 2%</span><span className="font-poppins text-[9px] text-white/45">From last month</span></div>
+              <div className="mt-3 flex items-center gap-2"><span className="font-poppins text-[14px] font-semibold tabular-nums">$0.00</span><span className="font-poppins text-[9px] text-white/45">This month</span></div>
               <div className="relative mt-3 h-[91px] overflow-hidden">
                 <div className="absolute inset-x-0 bottom-0 flex h-[70px] items-end gap-1.5 opacity-70">
-                  {[20, 34, 27, 42, 25, 51, 34, 61, 39, 31, 55, 43, 68, 49, 36, 58, 46, 63, 41, 53, 72, 44, 62, 48].map((height, index) => <i key={index} style={{ height: `${height}%` }} className={`flex-1 rounded-t-[2px] ${index > 15 ? "bg-[#31364a]" : "bg-[#272c3e]"}`} />)}
+                {[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map((height, index) => <i key={index} style={{ height: `${height}%` }} className="flex-1 rounded-t-[2px] bg-[#272c3e]" />)}
                 </div>
                 <div className="absolute inset-x-0 bottom-0 h-[1px] bg-white/[0.08]" />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[8px]">
-                {["Clothing", "Groceries", "Pets", "Bills"].map((category, index) => <span key={category} className="text-white/45"><i className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${["bg-indigo-400", "bg-amber-400", "bg-rose-400", "bg-emerald-400"][index]}`} />{category}</span>)}
+                <span className="text-white/45">No spending recorded</span>
                 <div className="ml-auto flex gap-1"><span className="rounded-md bg-white/[0.06] px-1.5 py-1 text-white/60">⌂</span><span className="rounded-md bg-white/[0.06] px-1.5 py-1 text-white/60">▤</span><span className="rounded-md bg-white/[0.06] px-1.5 py-1 text-white/60">♧</span><span className="rounded-md bg-white/[0.06] px-1.5 py-1 text-white/60">+8</span></div>
               </div>
             </Card>
@@ -173,7 +169,7 @@ const DashboardView = () => {
       {settingsOpen && <div className="fixed inset-0 z-30 grid place-items-center bg-black/60 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSettingsOpen(false); }}>
         <section role="dialog" aria-modal="true" aria-labelledby="settings-title" className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111522] p-5 shadow-2xl sm:p-6">
           <div className="flex items-start justify-between"><div><p className="font-poppins text-[9px] uppercase tracking-[0.18em] text-indigo-300">Preferences</p><h2 id="settings-title" className="mt-1 font-poppins text-lg font-semibold">Settings</h2></div><button type="button" onClick={() => setSettingsOpen(false)} aria-label="Close settings" className="grid h-8 w-8 place-items-center rounded-lg bg-white/[0.06] text-white/65 hover:text-white">×</button></div>
-          <div className="mt-6"><p className="font-poppins text-xs font-medium">Appearance</p><p className="mt-1 font-poppins text-[10px] text-white/45">Choose how HooBank looks on this device.</p><div className="mt-3 grid grid-cols-2 gap-2">{["dark", "light"].map((option) => <button key={option} type="button" onClick={() => { setTheme(option); window.localStorage.setItem("hoobank-theme", option); }} aria-pressed={theme === option} className={`rounded-xl border p-3 text-left font-poppins text-[11px] capitalize ${theme === option ? "border-indigo-400 bg-indigo-500/10 text-white" : "border-white/[0.08] bg-white/[0.025] text-white/60"}`}><span className="mb-2 block h-10 rounded-lg border border-white/10" style={{ background: option === "dark" ? "linear-gradient(135deg,#080a13 50%,#20243a 50%)" : "linear-gradient(135deg,#fff 50%,#e6e9f3 50%)" }} />{option} theme</button>)}</div></div>
+          <div className="mt-6"><p className="font-poppins text-xs font-medium">Appearance</p><p className="mt-1 font-poppins text-[10px] text-white/45">Choose how Aster looks on this device.</p><div className="mt-3 grid grid-cols-2 gap-2">{["dark", "light"].map((option) => <button key={option} type="button" onClick={() => { setTheme(option); window.localStorage.setItem("aster-theme", option); }} aria-pressed={theme === option} className={`rounded-xl border p-3 text-left font-poppins text-[11px] capitalize ${theme === option ? "border-indigo-400 bg-indigo-500/10 text-white" : "border-white/[0.08] bg-white/[0.025] text-white/60"}`}><span className="mb-2 block h-10 rounded-lg border border-white/10" style={{ background: option === "dark" ? "linear-gradient(135deg,#080a13 50%,#20243a 50%)" : "linear-gradient(135deg,#fff 50%,#e6e9f3 50%)" }} />{option} theme</button>)}</div></div>
           <p className="mt-5 border-t border-white/[0.07] pt-4 font-poppins text-[9px] text-white/35">Your appearance preference is saved on this device.</p>
         </section>
       </div>}

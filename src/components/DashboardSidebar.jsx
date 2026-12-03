@@ -14,9 +14,9 @@ const NavGlyph = ({ path }) => (
 const DashboardSidebar = ({ active, user, initials, today, theme, onToggleTheme, onOpenSettings, mobileOpen, onToggleMobile }) => (
   <aside className="flex min-w-0 flex-col bg-[#080a13] px-2.5 py-3 sm:px-3 lg:min-h-0 lg:py-4">
     <div className="mb-3 flex items-center justify-between lg:mb-4">
-      <a href="/" aria-label="HooBank home" className="flex items-center gap-2 px-2 py-1.5">
-        <img src="/hoobank.svg" alt="" className="h-7 w-7 shrink-0" />
-        <span className="font-poppins text-[12px] font-semibold tracking-wide text-white/90">HooBank</span>
+      <a href="/" aria-label="Aster home" className="flex items-center gap-2 px-2 py-1.5">
+        <img src="/aster.svg" alt="" className="h-7 w-7 shrink-0" />
+        <span className="font-poppins text-[12px] font-semibold tracking-wide text-white/90">Aster</span>
       </a>
       <button type="button" onClick={onToggleMobile} aria-label={mobileOpen ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={mobileOpen} className="grid h-9 w-9 place-items-center rounded-lg bg-[#181b27] text-white/75 hover:text-white lg:hidden">{mobileOpen ? "×" : "☰"}</button>
     </div>

@@ -2,12 +2,12 @@ import styles from "../style";
 import Button from "./Button";
 
 const currencies = [
-  ["US", "USD", "US Dollar"],
-  ["EU", "EUR", "Euro"],
-  ["GB", "GBP", "British Pound"],
-  ["CA", "CAD", "Canadian Dollar"],
-  ["IN", "INR", "Indian Rupee"],
-  ["JP", "JPY", "Japanese Yen"],
+  ["$", "USD", "US Dollar", "from-emerald-300 to-green-600"],
+  ["€", "EUR", "Euro", "from-sky-300 to-blue-600"],
+  ["£", "GBP", "British Pound", "from-violet-300 to-purple-600"],
+  ["C$", "CAD", "Canadian Dollar", "from-rose-300 to-red-600"],
+  ["₹", "INR", "Indian Rupee", "from-amber-300 to-orange-600"],
+  ["¥", "JPY", "Japanese Yen", "from-pink-300 to-fuchsia-600"],
 ];
 
 const AccountOverview = () => (
@@ -49,10 +49,10 @@ const AccountOverview = () => (
             <span className="rounded-full bg-secondary/10 text-secondary px-3 py-1.5 text-xs font-poppins">6 currencies</span>
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-5">
-            {currencies.map(([flag, code, name], index) => (
+            {currencies.map(([symbol, code, name, color], index) => (
               <div key={code} className={`rounded-2xl border border-white/[0.07] p-4 ${index === 0 ? "bg-white/[0.07]" : "bg-white/[0.025]"}`}>
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-full bg-[#19283a] flex items-center justify-center font-poppins font-semibold text-secondary text-xs">{flag}</span>
+                  <span aria-hidden="true" title={`${name} symbol`} className={`w-10 h-10 rounded-full bg-gradient-to-br ${color} flex items-center justify-center font-poppins font-semibold text-white text-lg shadow-lg shadow-black/20`}>{symbol}</span>
                   <div>
                     <p className="font-poppins text-white font-semibold">{code}</p>
                     <p className="font-poppins text-dimWhite text-xs mt-0.5">{name}</p>

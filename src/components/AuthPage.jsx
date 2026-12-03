@@ -1,10 +1,7 @@
 import { SignIn, SignUp } from "@clerk/react";
 
 const transactions = [
-  ["S", "Spotify", "Subscription", "− $15.00", "text-rose-300", "bg-rose-400/5"],
-  ["A", "Alex Doe", "Deposit", "+ $88.00", "text-emerald-300", "bg-emerald-400/5"],
-  ["F", "Figma", "Income", "− $18.99", "text-rose-300", "bg-transparent"],
-  ["G", "Fresh Market", "Groceries", "− $42.50", "text-rose-300", "bg-emerald-400/5"],
+  ["B", "Account deposit", "Business Checking", "+ $150,000.00", "text-emerald-300", "bg-emerald-400/5"],
 ];
 
 const DashboardPreview = () => (
@@ -13,7 +10,7 @@ const DashboardPreview = () => (
       <div className="h-full min-h-0 rounded-[17px] bg-[#0b1220] overflow-hidden flex text-white">
         <div className="w-[190px] shrink-0 border-r border-white/10 p-5 flex flex-col">
           <div className="flex items-center gap-2 text-white font-serif font-bold text-xl">
-            <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 rotate-[-12deg]" /> HooBank
+            <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 rotate-[-12deg]" /> Aster
           </div>
           <div className="mt-9 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-white/40 text-xs">⌕ &nbsp; Search</div>
           <div className="mt-5 space-y-2 text-[12px] font-medium">
@@ -25,12 +22,12 @@ const DashboardPreview = () => (
           </div>
           <div className="mt-auto pt-5 border-t border-white/10 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-secondary/10 text-secondary flex items-center justify-center text-xs font-bold">HB</span>
-            <div className="min-w-0"><p className="text-[11px] font-semibold truncate">Your HooBank account</p><p className="text-[10px] text-white/40">Ready when you are</p></div>
+            <div className="min-w-0"><p className="text-[11px] font-semibold truncate">Your Aster account</p><p className="text-[10px] text-white/40">Ready when you are</p></div>
           </div>
         </div>
         <div className="flex-1 min-w-0 p-5 2xl:p-7 bg-[#0d1523]">
           <div className="flex items-start justify-between gap-4">
-            <div><p className="text-xl font-semibold">Welcome to HooBank</p><p className="text-white/50 text-xs mt-1.5">A clear view of your money, all in one place.</p></div>
+            <div><p className="text-xl font-semibold">Welcome to Aster</p><p className="text-white/50 text-xs mt-1.5">A clear view of your money, all in one place.</p></div>
             <span className="text-[10px] uppercase tracking-wider text-secondary bg-secondary/10 px-3 py-1.5 rounded-full">Preview</span>
           </div>
           <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.025] p-4 shadow-sm">
@@ -47,7 +44,7 @@ const DashboardPreview = () => (
                   <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/75 text-xs font-semibold">{initial}</span>
                   <div className="min-w-0"><p className="text-xs font-semibold truncate">{name}</p><p className="text-[10px] text-white/40 mt-1">{category}</p></div>
                 </div>
-                <div className="text-right"><p className={`text-xs font-semibold ${tone}`}>{amount}</p><p className="text-[10px] text-white/40 mt-1">Today</p></div>
+                <div className="text-right"><p className={`text-xs font-semibold ${tone}`}>{amount}</p><p className="text-[10px] text-white/40 mt-1">Last week</p></div>
               </div>
             ))}
           </div>
@@ -65,9 +62,9 @@ const AuthPage = ({ mode, clerkConfigured = true }) => {
   return (
     <main className="min-h-screen lg:h-screen lg:overflow-hidden bg-primary text-white flex flex-col lg:flex-row">
       <section className="flex-1 min-h-0 lg:h-screen lg:overflow-y-auto flex flex-col px-6 sm:px-12 lg:px-12 2xl:px-20 py-4 sm:py-5">
-        <a href="/" aria-label="HooBank home" className="inline-flex items-center gap-3 self-start">
+        <a href="/" aria-label="Aster home" className="inline-flex items-center gap-3 self-start">
           <span className="w-8 h-8 rounded-full border-[4px] border-white border-r-secondary flex items-center justify-center"><span className="w-2 h-2 rounded-full bg-secondary" /></span>
-          <span className="font-serif font-bold text-white text-[22px] tracking-tight">HooBank</span>
+          <span className="font-serif font-bold text-white text-[22px] tracking-tight">Aster</span>
         </a>
 
         <div className="flex-1 flex justify-center pt-5 sm:pt-7 pb-3">
