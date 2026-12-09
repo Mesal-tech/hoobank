@@ -1,7 +1,10 @@
 import { SignIn, SignUp } from "@clerk/react";
 
 const transactions = [
-  ["B", "Account deposit", "Business Checking", "+ $150,000.00", "text-emerald-300", "bg-emerald-400/5"],
+  ["B", "Account deposit", "Business Checking", "+ $150,000.00", "Last week", "text-emerald-300", "bg-emerald-400/5"],
+  ["E", "Opening balance", "Everyday Checking", "+ $2,420.50", "Opening balance", "text-cyan-300", "bg-cyan-400/5"],
+  ["A", "Opening balance", "Aster Savings", "+ $2,000.00", "Opening balance", "text-cyan-300", "bg-cyan-400/5"],
+  ["T", "Opening balance", "Travel Wallet", "+ $624.50", "Opening balance", "text-cyan-300", "bg-cyan-400/5"],
 ];
 
 const DashboardPreview = () => (
@@ -38,13 +41,13 @@ const DashboardPreview = () => (
           </div>
           <div className="mt-5 flex items-center justify-between"><h3 className="font-semibold text-base">Recent activity</h3><span className="text-secondary text-xs">View all</span></div>
           <div className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.08]">
-            {transactions.map(([initial, name, category, amount, tone, rowBg]) => (
+            {transactions.map(([initial, name, category, amount, date, tone, rowBg]) => (
               <div key={name} className={`grid grid-cols-[1fr_auto] gap-3 items-center px-3 py-2.5 ${rowBg}`}>
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/75 text-xs font-semibold">{initial}</span>
                   <div className="min-w-0"><p className="text-xs font-semibold truncate">{name}</p><p className="text-[10px] text-white/40 mt-1">{category}</p></div>
                 </div>
-                <div className="text-right"><p className={`text-xs font-semibold ${tone}`}>{amount}</p><p className="text-[10px] text-white/40 mt-1">Last week</p></div>
+                <div className="text-right"><p className={`text-xs font-semibold ${tone}`}>{amount}</p><p className="text-[10px] text-white/40 mt-1">{date}</p></div>
               </div>
             ))}
           </div>

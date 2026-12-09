@@ -8,11 +8,13 @@ const stockSymbols = [
   { proName: "NASDAQ:AMZN", title: "Amazon" },
 ];
 
-const cryptoSymbols = [
-  { proName: "BINANCE:BTCUSDT", title: "Bitcoin" },
-  { proName: "BINANCE:ETHUSDT", title: "Ethereum" },
-  { proName: "BINANCE:SOLUSDT", title: "Solana" },
-  { proName: "BINANCE:XRPUSDT", title: "XRP" },
+const currencySymbols = [
+  { proName: "FX:EURUSD", title: "EUR / USD" },
+  { proName: "FX:GBPUSD", title: "GBP / USD" },
+  { proName: "FX:USDCAD", title: "USD / CAD" },
+  { proName: "FX:USDJPY", title: "USD / JPY" },
+  { proName: "BINANCE:BTCUSDT", title: "Bitcoin / USD" },
+  { proName: "BINANCE:ETHUSDT", title: "Ethereum / USD" },
 ];
 
 const TickerSection = ({ title, description, symbols, list = false }) => {
@@ -74,7 +76,7 @@ const TickerSection = ({ title, description, symbols, list = false }) => {
         {loadFailed && <p className="px-2 py-5 font-poppins text-[10px] text-white/45">Prices could not load. Check your connection and refresh.</p>}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/[0.055] px-4 py-2 font-poppins text-[8px] text-white/35">
-        <span>{title === "Stocks" ? "Stock quote timing can vary by exchange." : "Crypto prices can vary between exchanges."}</span>
+        <span>{title === "Stocks" ? "Stock quote timing can vary by exchange." : "Forex quotes are indicative; crypto quotes are exchange-specific."}</span>
         <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer" className="text-white/45 hover:text-white/75">Market data by TradingView ↗</a>
       </div>
     </section>
@@ -84,7 +86,7 @@ const TickerSection = ({ title, description, symbols, list = false }) => {
 const MarketWatch = () => (
   <>
     <TickerSection title="Stocks" description="Stock prices and daily changes" symbols={stockSymbols} />
-    <TickerSection title="Crypto" description="Cryptocurrency prices and daily changes" symbols={cryptoSymbols} list />
+    <TickerSection title="Currencies" description="Forex rates against USD, plus Bitcoin and Ethereum" symbols={currencySymbols} list />
   </>
 );
 

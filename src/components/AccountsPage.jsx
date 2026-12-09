@@ -27,6 +27,9 @@ const initialAccounts = [
 
 const initialActivity = [
   { id: 1, title: "Account deposit", detail: "Business Checking · Last week", amount: 15000000, time: "Last week" },
+  { id: 2, title: "Opening balance", detail: "Everyday Checking · Opening balance", amount: 242050, time: "Opening balance" },
+  { id: 3, title: "Opening balance", detail: "Aster Savings · Opening balance", amount: 200000, time: "Opening balance" },
+  { id: 4, title: "Opening balance", detail: "Travel Wallet · Opening balance", amount: 62450, time: "Opening balance" },
 ];
 
 const AccountCard = ({ account, onAction }) => (
